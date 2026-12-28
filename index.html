@@ -876,6 +876,22 @@
     .commit-photo-natural img { position: static; height: auto; object-fit: contain; }
     .commit-graphic img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--border); }
     .hm-stat.hm-stat-link { cursor: pointer; }
+    .hm-aa-toggle { font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 600; color: var(--light); margin-top: 12px; }
+    .hm-aa-toggle::after { content: ''; display: inline-block; width: 6px; height: 6px; margin-left: 8px; border-right: 2px solid var(--gold); border-bottom: 2px solid var(--gold); transform: translateY(-3px) rotate(45deg); transition: transform 0.2s; }
+    [aria-expanded="true"] .hm-aa-toggle::after { transform: translateY(1px) rotate(225deg); }
+    .hm-aa-panel { grid-column: 1 / -1; order: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .hm-aa-panel[hidden] { display: none; }
+    .hm-aa-card { background: rgba(18,18,18,0.88); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .hm-aa-card img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top; }
+    .hm-aa-info { padding: 16px; font-family: 'Barlow', sans-serif; }
+    .hm-aa-place { font-family: 'Bebas Neue', sans-serif; font-size: 28px; line-height: 1; color: var(--gold); }
+    .hm-aa-name { font-size: 17px; font-weight: 600; color: var(--light); margin-top: 6px; }
+    .hm-aa-event { font-size: 14px; line-height: 1.4; color: rgba(240,235,224,0.75); margin-top: 2px; }
+    @media (max-width: 1024px) { .hm-aa-panel { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) {
+      .hm-aa-panel { order: 0; grid-template-columns: 1fr; gap: 12px; }
+      .hm-aa-card { display: grid; grid-template-columns: 110px 1fr; align-items: center; }
+    }
     .hm-stat.hm-stat-link:hover, .hm-stat.hm-stat-link:focus-visible { border-color: rgba(176,114,53,0.5); outline: none; }
     @media (max-width: 768px) {
       .commit-card { grid-template-columns: 1fr; }
@@ -1924,7 +1940,8 @@
     <p class="hm-eyebrow">By the Numbers</p>
     <h2 class="hm-title">26-27 Season</h2>
     <div class="hm-stats">
-      <div class="hm-stat"><div class="hm-stat-number" data-count="0">0</div><div class="hm-stat-label">All-Americans<span style="display:block;font-size:0.7em;margin-top:2px;opacity:0.8">Awarded</span></div></div>
+      <div class="hm-stat hm-stat-link" id="hmAaTile" role="button" tabindex="0" aria-expanded="false" aria-controls="hmAaPanel"><div class="hm-stat-number" data-count="0">0</div><div class="hm-stat-label">All-Americans<span style="display:block;font-size:0.7em;margin-top:2px;opacity:0.8">Awarded</span></div><div class="hm-aa-toggle">See who</div></div>
+      <div class="hm-aa-panel" id="hmAaPanel" hidden></div>
       <div class="hm-stat"><div class="hm-stat-number" data-count="0">0</div><div class="hm-stat-label">Total Wins</div></div>
       <div class="hm-stat"><div class="hm-stat-number" data-count="0">0</div><div class="hm-stat-label">Pins</div></div>
       <div class="hm-stat"><div class="hm-stat-number" data-count="0">0</div><div class="hm-stat-label">State Qualifiers</div></div>
@@ -2252,7 +2269,7 @@
 
     <div class="weight-class">
       <div class="weight-label girls-label">105 lbs</div>
-      <div class="athlete-grid"><div class="athlete-card girls-card"><div class="headshot"><img src="photos/roster/girls-brynlee-mooney.jpg" alt="Brynlee Mooney" loading="lazy" /></div><div class="athlete-info"><div class="athlete-name">Brynlee Mooney</div><div class="athlete-honor">2026 Beast of the East <span style="white-space: nowrap">All-American</span></div><div class="athlete-honor">2026 UIL State 2nd Place</div><div class="athlete-honor">2026 CFISD Champion</div><div class="athlete-meta"><span class="athlete-year">Sophomore</span><span class="athlete-record">0–0</span></div></div></div></div>
+      <div class="athlete-grid"><div class="athlete-card girls-card"><div class="headshot"><img src="photos/roster/girls-brynlee-mooney.jpg" alt="Brynlee Mooney" loading="lazy" /></div><div class="athlete-info"><div class="athlete-name">Brynlee Mooney</div><div class="athlete-honor">2026 Beast of the East <span style="white-space: nowrap">All-American</span>, <span style="white-space: nowrap">2nd Place</span></div><div class="athlete-honor">2026 UIL State 2nd Place</div><div class="athlete-honor">2026 CFISD Champion</div><div class="athlete-meta"><span class="athlete-year">Sophomore</span><span class="athlete-record">0–0</span></div></div></div></div>
     </div>
 
     <div class="weight-class">
@@ -2297,7 +2314,7 @@
 
     <div class="weight-class">
       <div class="weight-label girls-label">155 lbs</div>
-      <div class="athlete-grid"><div class="athlete-card girls-card"><div class="headshot"><img src="photos/roster/girls-claire-guydon.jpg" alt="Claire Guydon" loading="lazy" /></div><div class="athlete-info"><div class="athlete-name">Claire Guydon</div><div class="athlete-honor">2026 Beast of the East <span style="white-space: nowrap">All-American</span></div><div class="athlete-honor">2026 UIL State Champion</div><div class="athlete-honor">2025 Brian Keck <span style="white-space: nowrap">All-American</span></div><div class="athlete-honor">3-Time Team Texas National Team Member</div><div class="athlete-honor">2-Time Fargo Qualifier</div><div class="athlete-honor">2025 Texas Freestyle Champion</div><div class="athlete-meta"><span class="athlete-year">Senior</span><span class="athlete-record">0–0</span></div></div></div></div>
+      <div class="athlete-grid"><div class="athlete-card girls-card"><div class="headshot"><img src="photos/roster/girls-claire-guydon.jpg" alt="Claire Guydon" loading="lazy" /></div><div class="athlete-info"><div class="athlete-name">Claire Guydon</div><div class="athlete-honor">2026 Beast of the East <span style="white-space: nowrap">All-American</span>, <span style="white-space: nowrap">5th Place</span></div><div class="athlete-honor">2026 UIL State Champion</div><div class="athlete-honor">2025 Brian Keck <span style="white-space: nowrap">All-American</span></div><div class="athlete-honor">3-Time Team Texas National Team Member</div><div class="athlete-honor">2-Time Fargo Qualifier</div><div class="athlete-honor">2025 Texas Freestyle Champion</div><div class="athlete-meta"><span class="athlete-year">Senior</span><span class="athlete-record">0–0</span></div></div></div></div>
     </div>
 
     <div class="weight-class">
@@ -3439,7 +3456,13 @@ const HOME_SETTINGS = {
     dualWins: 188,
     pins: 137,
     stateQualifiers: 0,
-    allAmericans: 4,
+    // One line per award. The All-Americans number counts these lines by itself.
+    allAmericans: [
+      { name: "Elliotte Strange", place: "Champion",  event: "Beast of the East",   photo: "photos/roster/girls-elliotte-strange.jpg" },
+      { name: "Brynlee Mooney",   place: "2nd Place", event: "Beast of the East",   photo: "photos/roster/girls-brynlee-mooney.jpg" },
+      { name: "Claire Guydon",    place: "5th Place", event: "Beast of the East",   photo: "photos/roster/girls-claire-guydon.jpg" },
+      { name: "Elliotte Strange", place: "2nd Place", event: "Preseason Nationals", photo: "photos/roster/girls-elliotte-strange.jpg" }
+    ],
     collegeCommitments: 1   // Claire Guydon — Georgetown College
   },
 
@@ -3518,8 +3541,26 @@ const hmNextMatch = getNextMatch();
 document.getElementById('hmCdOpponent').textContent = hmNextMatch ? hmNextMatch.opponent : 'Season Complete';
 
 const hmStatEls = document.querySelectorAll('.hm-stat-number');
-const hmStatVals = [HOME_SETTINGS.stats.allAmericans, HOME_SETTINGS.stats.dualWins, HOME_SETTINGS.stats.pins, HOME_SETTINGS.stats.stateQualifiers, HOME_SETTINGS.stats.collegeCommitments];
+const hmStatVals = [HOME_SETTINGS.stats.allAmericans.length, HOME_SETTINGS.stats.dualWins, HOME_SETTINGS.stats.pins, HOME_SETTINGS.stats.stateQualifiers, HOME_SETTINGS.stats.collegeCommitments];
 hmStatEls.forEach((el, i) => el.dataset.count = hmStatVals[i]);
+
+/* All-Americans tile opens the list of who earned one and where */
+(function () {
+  const tile = document.getElementById('hmAaTile');
+  const panel = document.getElementById('hmAaPanel');
+  panel.innerHTML = HOME_SETTINGS.stats.allAmericans.map(a =>
+    `<div class="hm-aa-card"><img src="${a.photo}" alt="${a.name}" loading="lazy" /><div class="hm-aa-info"><div class="hm-aa-place">${a.place}</div><div class="hm-aa-name">${a.name}</div><div class="hm-aa-event">${a.event}</div></div></div>`
+  ).join('');
+  function toggle() {
+    panel.hidden = !panel.hidden;
+    tile.setAttribute('aria-expanded', String(!panel.hidden));
+    tile.querySelector('.hm-aa-toggle').textContent = panel.hidden ? 'See who' : 'Hide';
+  }
+  tile.addEventListener('click', toggle);
+  tile.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+  });
+})();
 
 if (HOME_SETTINGS.pinOfWeekVideo) {
   const pinVideos = [].concat(HOME_SETTINGS.pinOfWeekVideo);
